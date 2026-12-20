@@ -1,0 +1,107 @@
+# AbhiAI configuration
+# All hyperparameters live here so experiments are reproducible.
+
+model:
+  # Set automatically from the trained tokenizer if it differs.
+  vocab_size: 8192
+  block_size: 256          # context length (tokens)
+  n_layer: 4               # transformer decoder blocks
+  n_head: 4                # attention heads
+  n_embd: 256              # embedding / residual width
+  dropout: 0.1
+  bias: false
+  tie_weights: true        # share token embedding and LM head
+  mlp_ratio: 4.0
+  norm_eps: 0.00001
+
+tokenizer:
+  vocab_size: 8192
+  min_frequency: 2
+  special_tokens:
+    - "<pad>"
+    - "<unk>"
+    - "<bos>"
+    - "<eos>"
+    - "<|user|>"
+    - "<|assistant|>"
+    - "<|end|>"
+
+data:
+  raw_dir: data/raw
+  # Generated artifacts live outside OneDrive by default (override ABHIAI_HOME).
+  processed_dir: "${ABHIAI_HOME:-~/.abhiai}/data/processed"
+  train_split: 0.9
+  seed: 42
+  min_paragraph_chars: 80
+  max_paragraph_chars: 4000
+  add_eos_between_documents: true
+
+training:
+  batch_size: 8
+  grad_accum_steps: 4
+  max_steps: 2000
+  eval_interval: 100
+  eval_steps: 20
+  learning_rate: 0.0006
+  min_lr: 0.00006
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  warmup_steps: 100
+  lr_schedule: cosine
+  device: auto
+  dtype: float32
+  seed: 42
+  checkpoint_dir: "${ABHIAI_HOME:-~/.abhiai}/checkpoints"
+  log_interval: 10
+  sample_interval: 250
+  num_workers: 0
+  resume: false
+
+sft:
+  train_file: "${ABHIAI_HOME:-~/.abhiai}/data/processed/sft_train.jsonl"
+  val_file: "${ABHIAI_HOME:-~/.abhiai}/data/processed/sft_val.jsonl"
+  batch_size: 4
+  grad_accum_steps: 4
+  max_steps: 800
+  eval_interval: 50
+  eval_steps: 10
+  learning_rate: 0.0001
+  min_lr: 0.00001
+  weight_decay: 0.1
+  warmup_steps: 50
+  grad_clip: 1.0
+  device: auto
+  seed: 42
+  checkpoint_dir: "${ABHIAI_HOME:-~/.abhiai}/checkpoints/sft"
+  log_interval: 10
+  resume: false
+
+preference:
+  train_file: "${ABHIAI_HOME:-~/.abhiai}/data/processed/preference_train.jsonl"
+  val_file: "${ABHIAI_HOME:-~/.abhiai}/data/processed/preference_val.jsonl"
+  batch_size: 2
+  grad_accum_steps: 4
+  max_steps: 120
+  eval_interval: 20
+  eval_steps: 10
+  learning_rate: 0.000005
+  min_lr: 0.0000005
+  weight_decay: 0.01
+  warmup_steps: 10
+  grad_clip: 1.0
+  beta: 0.5
+  length_normalize: true
+  device: auto
+  seed: 42
+  checkpoint_dir: "${ABHIAI_HOME:-~/.abhiai}/checkpoints/dpo"
+  log_interval: 10
+  resume: false
+
+generation:
+  max_new_tokens: 120
+  temperature: 0.4
+  top_k: 40
+  top_p: 0.9
+  repetition_penalty: 1.2

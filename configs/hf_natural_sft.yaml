@@ -1,0 +1,81 @@
+model:
+  vocab_size: 8192
+  block_size: 256
+  n_layer: 4
+  n_head: 4
+  n_embd: 256
+  dropout: 0.1
+  bias: false
+  tie_weights: true
+  mlp_ratio: 4.0
+  norm_eps: 0.00001
+
+tokenizer:
+  vocab_size: 8192
+  min_frequency: 2
+  special_tokens:
+    - "<pad>"
+    - "<unk>"
+    - "<bos>"
+    - "<eos>"
+    - "<|user|>"
+    - "<|assistant|>"
+    - "<|end|>"
+
+data:
+  raw_dir: data/raw
+  processed_dir: "${ABHIAI_HOME:-~/.abhiai}/data/processed_v2"
+  train_split: 0.95
+  seed: 42
+  min_paragraph_chars: 80
+  max_paragraph_chars: 4000
+  add_eos_between_documents: true
+
+training:
+  batch_size: 4
+  grad_accum_steps: 4
+  max_steps: 3000
+  eval_interval: 100
+  eval_steps: 20
+  learning_rate: 0.0002
+  min_lr: 0.00002
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  warmup_steps: 100
+  lr_schedule: cosine
+  device: cpu
+  dtype: float32
+  seed: 42
+  checkpoint_dir: "${ABHIAI_HOME:-~/.abhiai}/checkpoints/v2"
+  log_interval: 10
+  sample_interval: 250
+  num_workers: 0
+  resume: false
+
+sft:
+  train_file: "${ABHIAI_HOME:-~/.abhiai}/data/processed/hf_natural_train.jsonl"
+  val_file: "${ABHIAI_HOME:-~/.abhiai}/data/processed/natural_val.jsonl"
+  batch_size: 4
+  grad_accum_steps: 4
+  max_steps: 300
+  eval_interval: 25
+  eval_steps: 10
+  learning_rate: 0.00005
+  min_lr: 0.000005
+  weight_decay: 0.1
+  warmup_steps: 25
+  grad_clip: 1.0
+  device: cpu
+  seed: 42
+  checkpoint_dir: "${ABHIAI_HOME:-~/.abhiai}/checkpoints/hf_natural_sft"
+  log_interval: 10
+  resume: false
+
+generation:
+  max_new_tokens: 120
+  temperature: 0.4
+  top_k: 40
+  top_p: 0.9
+  repetition_penalty: 1.2
