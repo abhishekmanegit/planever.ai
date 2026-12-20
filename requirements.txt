@@ -1,0 +1,17 @@
+# Core (CPU is enough; CUDA works automatically if available)
+torch>=2.2
+numpy>=1.26
+
+# Backend
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.6
+
+# Tooling
+PyYAML>=6.0
+tqdm>=4.66
+pytest>=8.0
+httpx>=0.27
+
+# Corpus building only (scripts/build_wikitext_corpus.py)
+pyarrow>=15
