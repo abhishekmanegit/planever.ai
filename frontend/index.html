@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        var stored = localStorage.getItem("abhiai-theme");
+        document.documentElement.dataset.theme =
+          stored === "light" || stored === "dark" ? stored : "dark";
+      } catch (error) {}
+    </script>
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#050a0d" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta
+      name="description"
+      content="AbhiAI is a local educational chatbot and India route planner trained from scratch on this machine."
+    />
+    <title>AbhiAI — Local AI workspace</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
