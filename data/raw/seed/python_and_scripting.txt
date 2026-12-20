@@ -1,0 +1,16 @@
+Python and scripting
+====================
+
+Python is a dynamically typed, interpreted language known for readable syntax and a large standard library. Variables are names bound to objects, and objects carry their own type. Python uses indentation to define blocks, which encourages consistent formatting.
+
+Lists are ordered, mutable sequences. Tuples are ordered and immutable. Dictionaries map hashable keys to values and preserve insertion order in modern Python. Sets store unique elements and support fast membership tests. List comprehensions create a new list from an iterable in a compact expression.
+
+Functions are first-class objects. They can be passed as arguments, returned from other functions, and stored in data structures. A decorator is a function that takes another function and returns a replacement, which is useful for logging, caching, and access control. Generators produce values lazily with the yield keyword and are memory-efficient for large streams.
+
+Python's memory model uses reference counting plus a cyclic garbage collector. Mutating a list passed to a function is visible to the caller because the list object is shared. Rebinding the parameter name inside the function does not affect the caller's binding. Understanding this distinction prevents surprising aliasing bugs.
+
+Virtual environments isolate project dependencies. A requirements file records the packages a project needs. Type hints such as list[int] and dict[str, float] do not change runtime behaviour, but they document intent and enable static analysis tools. Virtual environments and pinned dependencies make experiments reproducible.
+
+Reading and writing files should use context managers so files close even when an error occurs. JSON is a convenient interchange format for structured data. For large datasets, stream records line by line instead of loading everything into memory. Measure before optimising; profiling reveals the actual bottleneck.
+
+Common Python pitfalls include mutable default arguments, shadowing built-in names, comparing floats for exact equality, and relying on import order for side effects. A mutable default is created once and shared across calls, so use None and create a new object inside the function instead.

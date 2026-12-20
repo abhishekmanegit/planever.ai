@@ -1,0 +1,24 @@
+Data structures and algorithms
+==============================
+
+A data structure organises data so that required operations are efficient. An algorithm is a finite sequence of unambiguous steps that transforms input into output. The study of data structures and algorithms is about choosing representations and procedures that fit the problem's constraints.
+
+Big O notation describes an upper bound on growth. If an algorithm examines every pair of elements, its running time is O(n^2). Binary search on a sorted array repeatedly halves the search interval and runs in O(log n). Hashing gives average O(1) insertion and lookup, but worst-case behaviour can degrade to O(n) if many keys collide.
+
+A stack follows last-in, first-out order. Push adds an element and pop removes the most recent one. Stacks support function calls, undo systems, and depth-first search. A queue follows first-in, first-out order and supports breadth-first search and scheduling.
+
+A linked list stores nodes with pointers. A singly linked list allows forward traversal only. A doubly linked list allows traversal in both directions and O(1) deletion when the node is known. Linked lists avoid shifting elements, but pointer chasing has poor cache locality compared with arrays.
+
+A hash table maps keys to buckets using a hash function. Collisions are resolved by chaining or open addressing. A good hash function distributes keys uniformly. The load factor, the ratio of stored entries to buckets, affects performance; resizing keeps it under control.
+
+A tree is a hierarchical structure with a root and child nodes. A binary search tree keeps smaller keys in the left subtree and larger keys in the right subtree, giving O(log n) search when balanced. An unbalanced tree degenerates into a linked list with O(n) operations. Self-balancing trees such as AVL trees and red-black trees maintain logarithmic height.
+
+A heap is a complete binary tree that satisfies the heap property. A min-heap keeps the smallest element at the root, which makes it ideal for priority queues and Dijkstra's algorithm. Insertion and removal are O(log n), and finding the minimum is O(1).
+
+A graph consists of vertices and edges. A graph can be directed or undirected, weighted or unweighted. Breadth-first search explores level by level and finds shortest paths in unweighted graphs. Depth-first search explores as far as possible before backtracking and supports cycle detection and topological sorting.
+
+Sorting arranges elements in order. Bubble sort and insertion sort are simple but O(n^2). Merge sort divides the array, sorts each half, and merges them in O(n log n) time with O(n) extra space. Quicksort partitions around a pivot and is fast in practice, but its worst case is O(n^2). Python's built-in sort is a stable merge sort variant called Timsort.
+
+Dynamic programming solves problems with overlapping subproblems by storing results. The approach requires an optimal substructure, meaning an optimal solution can be built from optimal solutions to subproblems. Memoisation caches recursive results; tabulation fills a table iteratively. Classic examples include Fibonacci numbers, the knapsack problem, and longest common subsequence.
+
+Greedy algorithms make the locally best choice at each step. They are correct only when the problem has the greedy-choice property and optimal substructure. Activity selection is a classic greedy problem; the coin change problem is greedy for some coin systems but not others.

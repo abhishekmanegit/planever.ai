@@ -1,0 +1,18 @@
+Programming fundamentals
+========================
+
+A program is a sequence of instructions that a computer executes. Source code is written in a programming language and then translated into machine instructions by a compiler or executed by an interpreter. The choice of language affects syntax, performance, and the kind of problems that are convenient to solve, but the core ideas of sequencing, selection, and repetition appear in every language.
+
+A variable is a named storage location. Its type tells the compiler or interpreter what kind of value it can hold and which operations are valid. Primitive types such as integers, floating-point numbers, characters, and booleans are usually stored directly, while objects and arrays are usually accessed through references. Understanding value versus reference semantics prevents many beginner bugs.
+
+Control flow determines which statements run. An if statement chooses a branch based on a boolean condition. A loop repeats a block while a condition holds, or once for every element of a collection. A function packages a reusable computation behind a name, accepts parameters, and returns a result. Good functions have one clear responsibility and avoid hidden global state.
+
+Debugging is a core skill. Read the error message, reproduce the bug with the smallest possible input, form a hypothesis, and test it. Print statements and a debugger both reveal intermediate values. Version control lets you experiment safely because you can always return to a known good state.
+
+Testing checks that code behaves as intended. A unit test exercises one small piece of behaviour. An integration test checks that several components work together. Tests are most valuable when they are fast, deterministic, and focused on observable behaviour rather than implementation details.
+
+Time complexity describes how the running time of an algorithm grows with input size. Space complexity describes memory growth. Big O notation keeps only the dominant term, so an algorithm that performs 3n^2 + 5n + 7 operations is O(n^2). Constants matter in practice, but asymptotic growth predicts which algorithm scales better on large inputs.
+
+Recursion solves a problem by reducing it to smaller instances of the same problem. Every recursive function needs a base case that stops the recursion and a recursive case that makes progress toward the base case. The call stack stores each pending call, so deep recursion can overflow the stack.
+
+An array stores elements in contiguous memory and supports O(1) access by index. Inserting or deleting in the middle costs O(n) because later elements must shift. A linked list stores nodes connected by pointers; insertion at a known node is O(1), but finding the node is O(n). Choosing a data structure is often a trade-off between access speed, update cost, and memory overhead.

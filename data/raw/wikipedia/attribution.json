@@ -1,0 +1,656 @@
+[
+  {
+    "title": "ACID",
+    "file": "acid.txt",
+    "url": "https://en.wikipedia.org/wiki/ACID",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Array (data structure)",
+    "file": "array_data_structure.txt",
+    "url": "https://en.wikipedia.org/wiki/Array_%28data_structure%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Big O notation",
+    "file": "big_o_notation.txt",
+    "url": "https://en.wikipedia.org/wiki/Big_O_notation",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Binary search",
+    "file": "binary_search.txt",
+    "url": "https://en.wikipedia.org/wiki/Binary_search",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Binary search tree",
+    "file": "binary_search_tree.txt",
+    "url": "https://en.wikipedia.org/wiki/Binary_search_tree",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Boolean algebra",
+    "file": "boolean_algebra.txt",
+    "url": "https://en.wikipedia.org/wiki/Boolean_algebra",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Breadth-first search",
+    "file": "breadth_first_search.txt",
+    "url": "https://en.wikipedia.org/wiki/Breadth-first_search",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "C (programming language)",
+    "file": "c_programming_language.txt",
+    "url": "https://en.wikipedia.org/wiki/C_%28programming_language%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "C++",
+    "file": "c.txt",
+    "url": "https://en.wikipedia.org/wiki/C%2B%2B",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Central processing unit",
+    "file": "central_processing_unit.txt",
+    "url": "https://en.wikipedia.org/wiki/Central_processing_unit",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Class (programming)",
+    "file": "class_programming.txt",
+    "url": "https://en.wikipedia.org/wiki/Class_%28programming%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Client–server model",
+    "file": "client_server_model.txt",
+    "url": "https://en.wikipedia.org/wiki/Client%E2%80%93server_model",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Code review",
+    "file": "code_review.txt",
+    "url": "https://en.wikipedia.org/wiki/Code_review",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Computer architecture",
+    "file": "computer_architecture.txt",
+    "url": "https://en.wikipedia.org/wiki/Computer_architecture",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Computer memory",
+    "file": "computer_memory.txt",
+    "url": "https://en.wikipedia.org/wiki/Computer_memory",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Computer network",
+    "file": "computer_network.txt",
+    "url": "https://en.wikipedia.org/wiki/Computer_network",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Computer programming",
+    "file": "computer_programming.txt",
+    "url": "https://en.wikipedia.org/wiki/Computer_programming",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Computer science",
+    "file": "computer_science.txt",
+    "url": "https://en.wikipedia.org/wiki/Computer_science",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Continuous integration",
+    "file": "continuous_integration.txt",
+    "url": "https://en.wikipedia.org/wiki/Continuous_integration",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Control flow",
+    "file": "control_flow.txt",
+    "url": "https://en.wikipedia.org/wiki/Control_flow",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Data structure",
+    "file": "data_structure.txt",
+    "url": "https://en.wikipedia.org/wiki/Data_structure",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Data type",
+    "file": "data_type.txt",
+    "url": "https://en.wikipedia.org/wiki/Data_type",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Database",
+    "file": "database.txt",
+    "url": "https://en.wikipedia.org/wiki/Database",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Database index",
+    "file": "database_index.txt",
+    "url": "https://en.wikipedia.org/wiki/Database_index",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Database normalization",
+    "file": "database_normalization.txt",
+    "url": "https://en.wikipedia.org/wiki/Database_normalization",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Database transaction",
+    "file": "database_transaction.txt",
+    "url": "https://en.wikipedia.org/wiki/Database_transaction",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Deadlock",
+    "file": "deadlock.txt",
+    "url": "https://en.wikipedia.org/wiki/Deadlock",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Depth-first search",
+    "file": "depth_first_search.txt",
+    "url": "https://en.wikipedia.org/wiki/Depth-first_search",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Design pattern",
+    "file": "design_pattern.txt",
+    "url": "https://en.wikipedia.org/wiki/Design_pattern",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "DevOps",
+    "file": "devops.txt",
+    "url": "https://en.wikipedia.org/wiki/DevOps",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Domain Name System",
+    "file": "domain_name_system.txt",
+    "url": "https://en.wikipedia.org/wiki/Domain_Name_System",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Dynamic programming",
+    "file": "dynamic_programming.txt",
+    "url": "https://en.wikipedia.org/wiki/Dynamic_programming",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Encapsulation (computer programming)",
+    "file": "encapsulation_computer_programming.txt",
+    "url": "https://en.wikipedia.org/wiki/Encapsulation_%28computer_programming%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Entity–relationship model",
+    "file": "entity_relationship_model.txt",
+    "url": "https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Ethernet",
+    "file": "ethernet.txt",
+    "url": "https://en.wikipedia.org/wiki/Ethernet",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Exception handling",
+    "file": "exception_handling.txt",
+    "url": "https://en.wikipedia.org/wiki/Exception_handling",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "File system",
+    "file": "file_system.txt",
+    "url": "https://en.wikipedia.org/wiki/File_system",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Foreign key",
+    "file": "foreign_key.txt",
+    "url": "https://en.wikipedia.org/wiki/Foreign_key",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Functional programming",
+    "file": "functional_programming.txt",
+    "url": "https://en.wikipedia.org/wiki/Functional_programming",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Garbage collection (computer science)",
+    "file": "garbage_collection_computer_science.txt",
+    "url": "https://en.wikipedia.org/wiki/Garbage_collection_%28computer_science%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Git",
+    "file": "git.txt",
+    "url": "https://en.wikipedia.org/wiki/Git",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Graph (abstract data type)",
+    "file": "graph_abstract_data_type.txt",
+    "url": "https://en.wikipedia.org/wiki/Graph_%28abstract_data_type%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "HTTP",
+    "file": "http.txt",
+    "url": "https://en.wikipedia.org/wiki/HTTP",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Hash table",
+    "file": "hash_table.txt",
+    "url": "https://en.wikipedia.org/wiki/Hash_table",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Heap (data structure)",
+    "file": "heap_data_structure.txt",
+    "url": "https://en.wikipedia.org/wiki/Heap_%28data_structure%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "IP address",
+    "file": "ip_address.txt",
+    "url": "https://en.wikipedia.org/wiki/IP_address",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Imperative programming",
+    "file": "imperative_programming.txt",
+    "url": "https://en.wikipedia.org/wiki/Imperative_programming",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Inheritance (object-oriented programming)",
+    "file": "inheritance_object_oriented_programming.txt",
+    "url": "https://en.wikipedia.org/wiki/Inheritance_%28object-oriented_programming%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Inter-process communication",
+    "file": "inter_process_communication.txt",
+    "url": "https://en.wikipedia.org/wiki/Inter-process_communication",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Interface (computing)",
+    "file": "interface_computing.txt",
+    "url": "https://en.wikipedia.org/wiki/Interface_%28computing%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Internet Protocol",
+    "file": "internet_protocol.txt",
+    "url": "https://en.wikipedia.org/wiki/Internet_Protocol",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Internet protocol suite",
+    "file": "internet_protocol_suite.txt",
+    "url": "https://en.wikipedia.org/wiki/Internet_protocol_suite",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Java (programming language)",
+    "file": "java_programming_language.txt",
+    "url": "https://en.wikipedia.org/wiki/Java_%28programming_language%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "JavaScript",
+    "file": "javascript.txt",
+    "url": "https://en.wikipedia.org/wiki/JavaScript",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Join (SQL)",
+    "file": "join_sql.txt",
+    "url": "https://en.wikipedia.org/wiki/Join_%28SQL%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Kanban",
+    "file": "kanban.txt",
+    "url": "https://en.wikipedia.org/wiki/Kanban",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Kernel (operating system)",
+    "file": "kernel_operating_system.txt",
+    "url": "https://en.wikipedia.org/wiki/Kernel_%28operating_system%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Linked list",
+    "file": "linked_list.txt",
+    "url": "https://en.wikipedia.org/wiki/Linked_list",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Lock (computer science)",
+    "file": "lock_computer_science.txt",
+    "url": "https://en.wikipedia.org/wiki/Lock_%28computer_science%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Memory management",
+    "file": "memory_management.txt",
+    "url": "https://en.wikipedia.org/wiki/Memory_management",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Memory paging",
+    "file": "memory_paging.txt",
+    "url": "https://en.wikipedia.org/wiki/Memory_paging",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Merge sort",
+    "file": "merge_sort.txt",
+    "url": "https://en.wikipedia.org/wiki/Merge_sort",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Method (computer programming)",
+    "file": "method_computer_programming.txt",
+    "url": "https://en.wikipedia.org/wiki/Method_%28computer_programming%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Modular programming",
+    "file": "modular_programming.txt",
+    "url": "https://en.wikipedia.org/wiki/Modular_programming",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Network topology",
+    "file": "network_topology.txt",
+    "url": "https://en.wikipedia.org/wiki/Network_topology",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "NoSQL",
+    "file": "nosql.txt",
+    "url": "https://en.wikipedia.org/wiki/NoSQL",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Normal form",
+    "file": "normal_form.txt",
+    "url": "https://en.wikipedia.org/wiki/Normal_form",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Object-oriented programming",
+    "file": "object_oriented_programming.txt",
+    "url": "https://en.wikipedia.org/wiki/Object-oriented_programming",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Operating system",
+    "file": "operating_system.txt",
+    "url": "https://en.wikipedia.org/wiki/Operating_system",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Packet switching",
+    "file": "packet_switching.txt",
+    "url": "https://en.wikipedia.org/wiki/Packet_switching",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Pointer (computer programming)",
+    "file": "pointer_computer_programming.txt",
+    "url": "https://en.wikipedia.org/wiki/Pointer_%28computer_programming%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Primary key",
+    "file": "primary_key.txt",
+    "url": "https://en.wikipedia.org/wiki/Primary_key",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Priority queue",
+    "file": "priority_queue.txt",
+    "url": "https://en.wikipedia.org/wiki/Priority_queue",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Process (computing)",
+    "file": "process_computing.txt",
+    "url": "https://en.wikipedia.org/wiki/Process_%28computing%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Programming language",
+    "file": "programming_language.txt",
+    "url": "https://en.wikipedia.org/wiki/Programming_language",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Project management",
+    "file": "project_management.txt",
+    "url": "https://en.wikipedia.org/wiki/Project_management",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Python (programming language)",
+    "file": "python_programming_language.txt",
+    "url": "https://en.wikipedia.org/wiki/Python_%28programming_language%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Query optimization",
+    "file": "query_optimization.txt",
+    "url": "https://en.wikipedia.org/wiki/Query_optimization",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Queue (abstract data type)",
+    "file": "queue_abstract_data_type.txt",
+    "url": "https://en.wikipedia.org/wiki/Queue_%28abstract_data_type%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Quicksort",
+    "file": "quicksort.txt",
+    "url": "https://en.wikipedia.org/wiki/Quicksort",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Race condition",
+    "file": "race_condition.txt",
+    "url": "https://en.wikipedia.org/wiki/Race_condition",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Recursion (computer science)",
+    "file": "recursion_computer_science.txt",
+    "url": "https://en.wikipedia.org/wiki/Recursion_%28computer_science%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Relational algebra",
+    "file": "relational_algebra.txt",
+    "url": "https://en.wikipedia.org/wiki/Relational_algebra",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Relational database",
+    "file": "relational_database.txt",
+    "url": "https://en.wikipedia.org/wiki/Relational_database",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Requirements engineering",
+    "file": "requirements_engineering.txt",
+    "url": "https://en.wikipedia.org/wiki/Requirements_engineering",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Router (computing)",
+    "file": "router_computing.txt",
+    "url": "https://en.wikipedia.org/wiki/Router_%28computing%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "SQL",
+    "file": "sql.txt",
+    "url": "https://en.wikipedia.org/wiki/SQL",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Scheduling (computing)",
+    "file": "scheduling_computing.txt",
+    "url": "https://en.wikipedia.org/wiki/Scheduling_%28computing%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Scrum (project management)",
+    "file": "scrum_project_management.txt",
+    "url": "https://en.wikipedia.org/wiki/Scrum_%28project_management%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Semaphore (programming)",
+    "file": "semaphore_programming.txt",
+    "url": "https://en.wikipedia.org/wiki/Semaphore_%28programming%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Software architecture",
+    "file": "software_architecture.txt",
+    "url": "https://en.wikipedia.org/wiki/Software_architecture",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Software design",
+    "file": "software_design.txt",
+    "url": "https://en.wikipedia.org/wiki/Software_design",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Software engineering",
+    "file": "software_engineering.txt",
+    "url": "https://en.wikipedia.org/wiki/Software_engineering",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Software testing",
+    "file": "software_testing.txt",
+    "url": "https://en.wikipedia.org/wiki/Software_testing",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Sorting algorithm",
+    "file": "sorting_algorithm.txt",
+    "url": "https://en.wikipedia.org/wiki/Sorting_algorithm",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Space complexity",
+    "file": "space_complexity.txt",
+    "url": "https://en.wikipedia.org/wiki/Space_complexity",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Stack (abstract data type)",
+    "file": "stack_abstract_data_type.txt",
+    "url": "https://en.wikipedia.org/wiki/Stack_%28abstract_data_type%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "System call",
+    "file": "system_call.txt",
+    "url": "https://en.wikipedia.org/wiki/System_call",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Systems development life cycle",
+    "file": "systems_development_life_cycle.txt",
+    "url": "https://en.wikipedia.org/wiki/Systems_development_life_cycle",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Thread (computing)",
+    "file": "thread_computing.txt",
+    "url": "https://en.wikipedia.org/wiki/Thread_%28computing%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Time complexity",
+    "file": "time_complexity.txt",
+    "url": "https://en.wikipedia.org/wiki/Time_complexity",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Transmission Control Protocol",
+    "file": "transmission_control_protocol.txt",
+    "url": "https://en.wikipedia.org/wiki/Transmission_Control_Protocol",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Tree (abstract data type)",
+    "file": "tree_abstract_data_type.txt",
+    "url": "https://en.wikipedia.org/wiki/Tree_%28abstract_data_type%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Trie",
+    "file": "trie.txt",
+    "url": "https://en.wikipedia.org/wiki/Trie",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Unit testing",
+    "file": "unit_testing.txt",
+    "url": "https://en.wikipedia.org/wiki/Unit_testing",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Variable (high-level programming language)",
+    "file": "variable_high_level_programming_language.txt",
+    "url": "https://en.wikipedia.org/wiki/Variable_%28high-level_programming_language%29",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Version control",
+    "file": "version_control.txt",
+    "url": "https://en.wikipedia.org/wiki/Version_control",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Virtual memory",
+    "file": "virtual_memory.txt",
+    "url": "https://en.wikipedia.org/wiki/Virtual_memory",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Wi-Fi",
+    "file": "wi_fi.txt",
+    "url": "https://en.wikipedia.org/wiki/Wi-Fi",
+    "license": "CC BY-SA 4.0"
+  }
+]

@@ -1,0 +1,18 @@
+Mathematics for computer science
+================================
+
+Discrete mathematics studies structures that are countable or separate. Sets, relations, functions, logic, graphs, and combinatorics are foundational for computer science. A set is an unordered collection of distinct elements. The Cartesian product of sets A and B is the set of ordered pairs whose first element comes from A and second from B.
+
+Propositional logic represents statements with variables and connectives: AND, OR, NOT, implication, and equivalence. A truth table enumerates all assignments. A tautology is true under every assignment. Logical equivalences allow simplification. De Morgan's laws state that NOT (A AND B) equals (NOT A) OR (NOT B), and similarly for OR.
+
+A graph consists of vertices and edges. Directed graphs have ordered edges; undirected graphs do not. A path is a sequence of adjacent vertices. A cycle returns to its starting vertex. A tree is a connected acyclic graph. Graph theory models networks, dependencies, and scheduling.
+
+Combinatorics counts arrangements. The number of permutations of n distinct items is n factorial. The number of ways to choose k items from n without regard to order is the binomial coefficient n choose k, equal to n! divided by k!(n-k)!. The pigeonhole principle states that if more items than containers are placed into containers, at least one container holds more than one item.
+
+Probability assigns numbers between zero and one to events. The probability of the union of two events equals the sum of their probabilities minus the probability of their intersection. Conditional probability measures the chance of an event given that another event occurred. Bayes' theorem relates conditional probabilities and is central to classification and inference.
+
+Linear algebra studies vectors and linear transformations. A vector is an ordered list of numbers. A matrix represents a linear transformation. Matrix multiplication composes transformations. The dot product measures alignment between vectors. Eigenvalues and eigenvectors describe directions that a transformation only scales. These ideas underpin computer graphics, machine learning, and scientific computing.
+
+Calculus studies continuous change. A derivative measures the instantaneous rate of change. A gradient collects partial derivatives and points in the direction of steepest increase. Gradient descent moves in the opposite direction to reduce a loss function. The chain rule lets us differentiate composed functions, which is the basis of backpropagation.
+
+Statistics summarises and infers from data. The mean is the arithmetic average. The median is the middle value. Variance measures spread around the mean. Standard deviation is the square root of variance. A normal distribution is symmetric and bell-shaped. Correlation measures association, not causation. Sampling bias can make conclusions unreliable even when the arithmetic is correct.

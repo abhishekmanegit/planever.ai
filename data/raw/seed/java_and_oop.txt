@@ -1,0 +1,20 @@
+Java and object-oriented programming
+====================================
+
+Java is a statically typed, object-oriented language that runs on the Java Virtual Machine. Source code is compiled to bytecode, and the JVM translates bytecode to native instructions at runtime. This design supports the principle write once, run anywhere. Java manages memory automatically with a garbage collector, so programmers do not free objects manually.
+
+A class is a blueprint for objects. It defines fields, which hold state, and methods, which define behaviour. An object is an instance of a class. The constructor initialises a new object. Access modifiers such as private, protected, and public control visibility and support encapsulation.
+
+Encapsulation means hiding internal state behind a stable interface. A well-designed class exposes only the operations that make sense and keeps invariants valid. Private fields with getters and setters are a common pattern, but blindly generating getters and setters for every field does not automatically produce good design.
+
+Inheritance lets one class reuse and specialise another. A subclass inherits fields and methods and can override behaviour. Inheritance models an is-a relationship. Composition models a has-a relationship and is often more flexible. Prefer composition when the relationship is not genuinely a subtype relationship.
+
+Polymorphism lets one interface refer to multiple concrete implementations. At runtime, Java dispatches an overridden method based on the actual object type. This enables code such as a list of shapes where each shape computes its own area. Method overloading is compile-time polymorphism based on parameter types; method overriding is runtime polymorphism based on the object type.
+
+An interface declares a contract without specifying implementation. A class implements the interface and promises to provide the required methods. Interfaces support loose coupling and make testing easier because a fake implementation can replace a real dependency.
+
+An abstract class can contain both implemented and abstract methods. Use an abstract class when related classes share state or partial implementation. Use an interface when unrelated classes should share a capability. Modern Java interfaces can contain default methods, but they still cannot hold instance fields.
+
+The Java collections framework provides lists, sets, maps, queues, and their implementations. ArrayList is a resizable array with fast random access. LinkedList is a doubly linked list with fast insertion at the ends. HashMap offers average O(1) lookup using hashing. TreeMap keeps keys sorted and offers O(log n) operations. Choose a collection based on the operations your program performs most often.
+
+Exception handling separates error handling from normal logic. A try block contains code that may fail. A catch block handles a specific exception type. A finally block runs whether or not an exception occurs. Checked exceptions must be declared or handled; unchecked exceptions usually indicate programming errors. Do not catch an exception unless you can do something meaningful with it.

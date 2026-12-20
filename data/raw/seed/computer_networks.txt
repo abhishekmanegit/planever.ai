@@ -1,0 +1,20 @@
+Computer networks
+=================
+
+A computer network connects devices so they can exchange data. The OSI model describes networking in seven layers: physical, data link, network, transport, session, presentation, and application. The TCP/IP model is more practical and groups these into link, internet, transport, and application layers.
+
+The physical layer transmits bits over a medium. The data link layer frames bits and handles local delivery using MAC addresses. The network layer routes packets between networks using IP addresses. The transport layer provides end-to-end communication. The application layer contains protocols such as HTTP, DNS, and SMTP.
+
+IP addresses identify interfaces. IPv4 uses 32-bit addresses; IPv6 uses 128-bit addresses. A subnet mask separates the network prefix from the host portion. Routing tables tell routers where to forward packets. A router connects different networks and chooses paths based on destination addresses.
+
+TCP provides reliable, ordered, connection-oriented communication. It uses sequence numbers, acknowledgements, retransmissions, and flow control. A three-way handshake establishes a connection, and a four-step exchange closes it. TCP congestion control adapts the sending rate to network conditions.
+
+UDP is connectionless and unreliable, but it has low overhead and no head-of-line blocking. It is suitable for real-time audio, video, and DNS queries where speed matters more than perfect reliability. QUIC builds reliable streams on top of UDP and is used by modern HTTP/3.
+
+HTTP is a request-response protocol. A client sends a method, path, headers, and optional body. A server returns a status code, headers, and a body. HTTPS uses TLS to provide confidentiality, integrity, and authentication. Stateless HTTP uses cookies and tokens to maintain sessions.
+
+DNS translates human-readable domain names into IP addresses. Resolution proceeds through recursive resolvers, root servers, top-level-domain servers, and authoritative servers. Caching at multiple levels reduces latency and load.
+
+A local area network connects devices in a limited area, often using Ethernet or Wi-Fi. A wide area network spans larger distances. Network topology describes how devices are arranged: star, bus, ring, mesh, and hybrid. Switches forward frames within a LAN; routers forward packets between networks.
+
+Congestion occurs when demand exceeds capacity. Congestion control reduces sending rates; flow control prevents a fast sender from overwhelming a slow receiver. Latency is the time for data to travel; bandwidth is the maximum data rate. Throughput is the actual achieved rate. These quantities are related but not identical.

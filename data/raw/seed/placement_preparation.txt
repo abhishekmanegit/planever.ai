@@ -1,0 +1,18 @@
+Placement preparation for computer science students
+===================================================
+
+Placement preparation combines fundamentals, problem solving, projects, and communication. Start early and practise consistently rather than cramming. A realistic plan allocates time to data structures and algorithms, core subjects, programming language details, projects, and mock interviews.
+
+Data structures and algorithms are central to coding interviews. Cover arrays, strings, linked lists, stacks, queues, hash tables, trees, heaps, graphs, sorting, searching, recursion, dynamic programming, and greedy algorithms. For each topic, learn the idea, implement it from scratch, analyse time and space complexity, and solve representative problems.
+
+Core computer science subjects appear in technical interviews. For DBMS, revise normalisation, SQL joins, indexes, transactions, and ACID. For operating systems, revise processes, threads, scheduling, deadlocks, virtual memory, and concurrency. For computer networks, revise the OSI and TCP/IP models, HTTP, DNS, TCP versus UDP, and routing. For software engineering, revise the life cycle, testing, version control, and design patterns.
+
+Programming language questions test depth, not trivia. In Java, understand the JVM, garbage collection, collections, interfaces, abstract classes, exceptions, generics, and concurrency. In Python, understand data models, generators, decorators, context managers, and the difference between mutable and immutable objects. In C and C++, understand pointers, memory layout, references, and object lifetime.
+
+Projects should demonstrate engineering decisions. A good project has a clear problem statement, a working demo, tests, a README, and a discussion of trade-offs. Be prepared to explain why you chose a particular data structure, how you handled failures, and what you would improve with more time. Depth in one project is usually more convincing than many shallow projects.
+
+Communication matters. In an interview, restate the problem, ask clarifying questions, discuss constraints, outline an approach, analyse complexity, and then code. Talk through trade-offs. If you get stuck, explain what you are thinking and what you would try next. A clear partial solution is better than silent guessing.
+
+Mock interviews reduce anxiety and reveal gaps. Practise on a whiteboard or a shared editor. Time yourself. Review mistakes and add them to a personal revision list. Sleep, exercise, and a consistent schedule improve performance more than last-minute cramming.
+
+A study plan should be specific and measurable. For example, spend six weeks on data structures, four weeks on core subjects, two weeks on projects, and two weeks on mock interviews. Each week, set a small number of problems and a revision goal. Track completion honestly and adjust the plan when reality differs from the estimate.

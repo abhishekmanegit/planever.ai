@@ -1,0 +1,18 @@
+Software engineering
+====================
+
+Software engineering is the disciplined development of reliable software. It covers requirements, design, implementation, testing, deployment, and maintenance. Most software cost is spent after the first release, so maintainability and clarity matter as much as raw feature speed.
+
+The software development life cycle describes phases from requirements to retirement. Waterfall proceeds sequentially. Iterative and incremental methods deliver working software in small increments. Agile methods emphasise collaboration, feedback, and responding to change. Scrum uses short sprints, a product backlog, daily stand-ups, and retrospectives. Kanban visualises work and limits work in progress.
+
+Requirements describe what the system should do and the constraints it must satisfy. Functional requirements describe behaviour. Non-functional requirements describe qualities such as performance, security, usability, and availability. Ambiguous requirements cause expensive rework, so clarify acceptance criteria early.
+
+Software design decomposes a system into modules with clear responsibilities. Coupling measures how much modules depend on each other; low coupling is desirable. Cohesion measures how focused a module is; high cohesion is desirable. Design patterns such as factory, observer, strategy, and adapter provide reusable solutions to recurring design problems, but patterns should not be applied mechanically.
+
+Version control tracks changes and enables collaboration. Git stores snapshots as commits. Branches isolate work, and merges integrate changes. Small, focused commits with clear messages make history easier to understand. Code review catches defects, shares knowledge, and improves consistency.
+
+Testing increases confidence that software behaves correctly. Unit tests check small units in isolation. Integration tests check interactions. End-to-end tests exercise complete workflows. Test-driven development writes a failing test before the implementation. Property-based testing generates many inputs and checks invariants. Tests should be deterministic and independent.
+
+Continuous integration automatically builds and tests changes. Continuous delivery keeps the software in a deployable state. DevOps combines development and operations to shorten feedback loops. Monitoring and logging reveal production behaviour. Incident reviews focus on systemic causes rather than blaming individuals.
+
+Technical debt is the future cost of shortcuts. Some debt is reasonable when it enables learning or speed, but unmanaged debt slows development. Refactoring improves internal structure without changing external behaviour. Documentation, clear naming, and automated tests are the best defence against decay.

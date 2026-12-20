@@ -1,0 +1,150 @@
+In computing, a file system or filesystem (FS or fs) governs file organization and access. A local file system is a capability of an operating system that services the applications running on the same computer. A distributed file system is a protocol that provides file access between networked computers.
+A file system provides a data storage service that allows applications to share mass storage. Without a file system, applications could access the storage in incompatible ways that lead to resource contention, data corruption, and data loss.
+There are many file system designs and implementations – with various structures and features and various resulting characteristics such as speed, flexibility, security, size, and more.
+File systems have been developed for many types of storage devices, including hard disk drives (HDDs), solid-state drives (SSDs), magnetic tapes and optical discs.
+A portion of the computer main memory can be set up as a RAM disk that serves as a storage device for a file system. File systems such as tmpfs can store files in virtual memory.
+
+A virtual file system provides access to files that are either computed on request, called virtual files (for example those provided by procfs and sysfs), or are mapping into another, backing storage.
+
+== Etymology ==
+From c. 1900 and before the advent of computers, the terms file system, filing system and system for filing were used to describe methods of organizing, storing and retrieving paper documents. By 1961, the term file system was being applied to computerized filing alongside the original meaning. By 1964, it was in general use.
+
+== Architecture ==
+A local file system's architecture can be described as layers of abstraction even though a particular file system design may not actually separate the concepts.
+The logical file system layer provides relatively high-level access via an application programming interface (API) for file operations including open, close, read and write – delegating operations to lower layers. This layer manages open file table entries and per-process file descriptors. It provides file access, directory operations, security, and protection.
+The virtual file system, an optional layer, supports multiple concurrent instances of physical file systems, each of which is called a file system implementation.
+The physical file system layer provides relatively low-level access to a storage device (e.g. disk). It reads and writes data blocks, provides buffering and other memory management, and controls placement of blocks in specific locations on the storage medium. This layer uses device drivers or channel I/O to drive the storage device.
+
+== Attributes ==
+
+=== File names ===
+
+A file name, or filename, identifies a file to consuming applications and in some cases users.
+A file name is unique so that an application can refer to exactly one file for a particular name. If the file system supports directories, then generally file name uniqueness is enforced within the context of each directory. In other words, a storage can contain multiple files with the same name, but not in the same directory.
+Most file systems restrict the length of a file name.
+Some file systems match file names as case sensitive and others as case insensitive. For example, the names MYFILE and myfile match the same file for case-insensitive, but different files for case-sensitive.
+Most modern file systems allow a file name to contain a wide range of characters from the Unicode character set. Some restrict characters such as those used to indicate special attributes such as a device, device type, directory prefix, file path separator, or file type.
+
+=== Directories ===
+
+File systems typically support organizing files into directories, also called folders, which segregate files into groups.
+This may be implemented by associating the file name with an index in a table of contents or an inode in a Unix-like file system.
+Directory structures may be flat (i.e. linear), or allow hierarchies by allowing a directory to contain directories, called subdirectories.
+The first file system to support arbitrary hierarchies of directories was used in the Multics operating system. The native file systems of Unix-like systems also support arbitrary directory hierarchies, as do, Apple's Hierarchical File System and its successor HFS+ in classic Mac OS, the FAT file system in MS-DOS 2.0 and later versions of MS-DOS and in Microsoft Windows, the NTFS file system in the Windows NT family of operating systems, and the ODS-2 (On-Disk Structure-2) and higher levels of the Files-11 file system in OpenVMS.
+
+=== Metadata ===
+
+In addition to data, the file content, a file system also manages associated metadata which may include but is not limited to:
+
+name
+size which may be stored as the number of blocks allocated or as a byte count
+when created, last accessed, last modified
+owner user and group
+access permissions
+file attributes such as whether the file is read-only, executable, etc.
+device type (e.g. block, character, socket, subdirectory, etc.)
+A file system stores associated metadata separate from the content of the file.
+Most file systems store the names of all the files in one directory in one place—the directory table for that directory—which is often stored like any other file.
+Many file systems put only some of the metadata for a file in the directory table, and the rest of the metadata for that file in a completely separate structure, such as the inode.
+Most file systems also store metadata not associated with any one particular file.
+Such metadata includes information about unused regions—free space bitmap, block availability map—and information about bad sectors.
+Often such information about an allocation group is stored inside the allocation group itself.
+Additional attributes can be associated on file systems, such as NTFS, XFS, ext2, ext3, some versions of UFS, and HFS+, using extended file attributes. Some file systems provide for user defined attributes such as the author of the document, the character encoding of a document or the size of an image.
+Some file systems allow for different data collections to be associated with one file name. These separate collections may be referred to as streams or forks. Apple has long used a forked file system on the Macintosh, and Microsoft supports streams in NTFS. Some file systems maintain multiple past revisions of a file under a single file name; the file name by itself retrieves the most recent version, while prior saved versions can be accessed using a special naming convention such as "filename;4" or "filename(-4)" to access the version four saves ago.
+See comparison of file systems § Metadata for details on which file systems support which kinds of metadata.
+
+=== Storage space organization ===
+A local file system tracks which areas of storage belong to which file and which are not being used.
+When a file system creates a file, it allocates space for data. Some file systems permit or require specifying an initial space allocation and subsequent incremental allocations as the file grows.
+To delete a file, the file system records that the file's space is free (available to use for another file).
+
+A local file system manages storage space to provide a level of reliability and efficiency. Generally, it allocates storage device space in a granular manner, usually multiple physical units (i.e. bytes). For example, in Apple DOS of the early 1980s, 256-byte sectors on 140 kilobyte floppy disk used a track/sector map.
+The granular nature results in unused space, sometimes called slack space, for each file except for those that have the rare size that is a multiple of the granular allocation. For a 512-byte allocation, the average unused space is 256 bytes. For 64 KB clusters, the average unused space is 32 KB.
+Generally, the allocation unit size is set when the storage is configured. Choosing a relatively small size compared to the files stored results in excessive access overhead.
+Choosing a relatively large size results in excessive unused space.
+Choosing an allocation size based on the average size of files expected to be in the storage tends to minimize unusable space.
+
+=== Fragmentation ===
+
+As a file system creates, modifies, and deletes files, the underlying storage representation may become fragmented. Files and the unused space between files will occupy allocation blocks that are not contiguous.
+A file becomes fragmented if space needed to store its content cannot be allocated in contiguous blocks. Free space becomes fragmented when files are deleted.
+Fragmentation is invisible to the end user and the system still works correctly. However, this can degrade performance on some storage hardware that works better with contiguous blocks such as hard disk drives. Other hardware such as solid-state drives are not affected by fragmentation.
+
+=== Access control ===
+
+A file system often supports access control of data that it manages.
+The intent of access control is often to prevent certain users from reading or modifying certain files.
+Access control can also restrict access by program to ensure that data is modified in a controlled way. Examples include passwords stored in the metadata of the file or elsewhere and file permissions in the form of permission bits, access control lists, or capabilities. The need for file system utilities to be able to access the data at the media level to reorganize the structures and provide efficient backup usually means that these are only effective for polite users, but are not effective against intruders.
+Methods for encrypting file data are sometimes included in the file system. This is very effective since there is no need for file system utilities to know the encryption seed to effectively manage the data. The risks of relying on encryption include the fact that an attacker can copy the data and use brute force to decrypt the data. Additionally, losing the seed means losing the data.
+
+=== Storage quota ===
+
+Some operating systems allow a system administrator to enable disk quotas to limit a user's use of storage space.
+
+=== Data integrity ===
+A file system typically ensures that stored data remains consistent in both normal operations as well as exceptional situations like:
+
+accessing program neglects to inform the file system that it has completed file access (to close a file)
+accessing program terminates abnormally (crashes)
+media failure
+loss of connection to remote systems
+operating system failure
+system reset (soft reboot)
+power failure (hard reboot)
+Recovery from exceptional situations may include updating metadata, directory entries, and handling data that was buffered but not written to storage media.
+
+=== Recording ===
+A file system might record events to allow analysis of issues such as:
+
+file or systemic problems and performance
+nefarious access
+
+=== Data access ===
+
+==== Byte stream access ====
+Many file systems access data as a stream of bytes. Typically, to read file data, a program provides a memory buffer and the file system retrieves data from the medium and then writes the data to the buffer. A write involves the program providing a buffer of bytes that the file system reads and then stores to the medium.
+
+==== Record access ====
+Some file systems, or layers on top of a file system, allow a program to define a record so that a program can read and write data as a structure, not an unorganized sequence of bytes.
+If a fixed length record definition is used, then locating the nth record can be calculated mathematically, which is relatively fast compared to parsing the data for record separators.
+An identification for each record, also known as a key, allows a program to read, write, and update records without regard to their location in storage. Such storage requires managing blocks of media, usually separating key blocks and data blocks. Efficient algorithms can be developed with pyramid structures for locating records.
+
+=== Utilities ===
+Typically, a file system can be managed by the user via various utility programs.
+Some utilities allow the user to create, configure and remove an instance of a file system. It may allow extending or truncating the space allocated to the file system.
+
+Directory utilities may be used to create, rename, and delete directory entries, which are also known as dentries (singular: dentry), and to alter metadata associated with a directory. Directory utilities may also include capabilities to create additional links to a directory (hard links in Unix), to rename parent links (".." in Unix-like operating systems), and to create bidirectional links to files.
+File utilities create, list, copy, move, and delete files, and alter metadata. They may be able to truncate data, truncate or extend space allocation, append to, move, and modify files in-place. Depending on the underlying structure of the file system, they may provide a mechanism to prepend to or truncate from the beginning of a file, insert entries into the middle of a file, or delete entries from a file. Utilities to free space for deleted files, if the file system provides an undelete function, also belong to this category.
+Some file systems defer operations such as reorganization of free space, secure erasing of free space, and rebuilding of hierarchical structures by providing utilities to perform these functions at times of minimal activity. An example is the file system defragmentation utilities.
+Some of the most important features of file system utilities are supervisory activities, which may involve bypassing ownership or direct access to the underlying device. These include high-performance backup and recovery, data replication, and reorganization of various data structures and allocation tables within the file system.
+
+=== File system API ===
+Utilities, libraries, and programs use file system APIs to make requests of the file system. These include data transfer, positioning, updating metadata, managing directories, managing access specifications, and removal.
+
+=== Multiple file systems within a single system ===
+Frequently, retail systems are configured with a single file system occupying the entire storage device.
+Another approach is to partition the disk so that several file systems with different attributes can be used. One file system, for use as browser cache or email storage, might be configured with a small allocation size. This keeps the activity of creating and deleting files typical of browser activity in a narrow area of the disk where it will not interfere with other file allocations. Another partition might be created for the storage of audio or video files with a relatively large block size. Yet another may normally be set read-only and only periodically be set writable. Some file systems, such as ZFS and APFS, support multiple file systems sharing a common pool of free blocks, supporting several file systems with different attributes without having to reserve a fixed amount of space for each file system.
+A third approach, which is mostly used in cloud systems, is to use "disk images" to house additional file systems, with the same attributes or not, within another (host) file system as a file. A common example is virtualization: one user can run an experimental Linux distribution (using the ext4 file system) in a virtual machine under their production Windows environment (using NTFS). The ext4 file system resides in a disk image, which is treated as a file (or multiple files, depending on the hypervisor and settings) in the NTFS host file system.
+Having multiple file systems on a single system has the additional benefit that in the event of a corruption of a single file system, the remaining file systems will frequently still be intact. This includes virus destruction of the system file system or even a system that will not boot. File system utilities that require dedicated access can be effectively completed piecemeal. In addition, defragmentation may be more effective. Several system maintenance utilities, such as virus scans and backups, can also be processed in segments. For example, it is not necessary to backup the file system containing videos along with all the other files if none have been added since the last backup. As for the image files, one can easily "spin off" differential images that contain only "new" data written to the master (original) image. Differential images can be used for both safety concerns (as a "disposable" system – can be quickly restored if destroyed or contaminated by a virus, as the old image can be removed and a new image can be created in matter of seconds, even without automated procedures) and quick virtual machine deployment (since the differential images can be quickly spawned using a script in batches).
+
+== Types ==
+
+=== Storage media ===
+
+==== Disk file systems ====
+A disk file system takes advantage of the ability of disk storage media to randomly address data in a short amount of time. Additional considerations include the speed of accessing data following that initially requested and the anticipation that the following data may also be requested. This permits multiple users (or processes) access to various data on the disk without regard to the sequential location of the data. Examples include FAT (FAT12, FAT16, FAT32), exFAT, NTFS, ReFS, HFS and HFS+, HPFS, APFS, UFS, ext2, ext3, ext4, XFS, btrfs, Files-11, Veritas File System, VMFS, ZFS, ReiserFS, NSS and ScoutFS. Some disk file systems are journaling file systems or versioning file systems.
+
+===== Optical discs =====
+ISO 9660 and Universal Disk Format (UDF) are two common formats that target Compact Discs, DVDs and Blu-ray discs. Mount Rainier is an extension to UDF supported since 2.6 series of the Linux kernel and since Windows Vista that facilitates rewriting to DVDs.
+
+==== Flash file systems ====
+
+A flash file system considers the special abilities, performance and restrictions of flash memory devices. Frequently a disk file system can use a flash memory device as the underlying storage media, but it is much better to use a file system specifically designed for a flash device.
+
+==== Tape file systems ====
+A tape file system is a file system and tape format designed to store files on tape. Magnetic tapes are sequential storage media with significantly longer random data access times than disks, posing challenges to the creation and efficient management of a general-purpose file system.
+In a disk file system there is typically a master file directory, and a map of used and free data regions. Any file additions, changes, or removals require updating the directory and the used/free maps. Random access to data regions is measured in milliseconds so this system works well for disks.
+Tape requires linear motion to wind and unwind potentially very long reels of media. This tape motion may take several seconds to several minutes to move the read/write head from one end of the tape to the other.
+Consequently, a master file directory and usage map can be extremely slow and inefficient with tape. Writing typically involves reading the block usage map to find free blocks for writing, updating the usage map and directory to add the data, and then advancing the tape to write the data in the correct spot. Each additional file write requires updating the map and directory and writing the data, which may take several seconds to occur for each file.
+Tape file systems instead typically allow for the file directory to be spread across the tape intermixed with the data, referred to as streaming, so that time-consuming and repeated tape motions are not required to write new data.
+However, a side effect of this design is that reading the file directory of a tape usually requires scanning the entire tape to read all the scattered directory entries. Most data archiving software that works with tape storage will store a local copy of the tape catalog on a disk file system, so that

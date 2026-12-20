@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "osm",
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL",
+      "kind": "open_data",
+      "redistributable": true,
+      "attribution_required": true,
+      "check_mode": "http_head_get",
+      "freshness_days": 180,
+      "use": "Place coordinates and road-distance reference"
+    },
+    {
+      "id": "wikidata",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "license": "CC0",
+      "kind": "open_data",
+      "redistributable": true,
+      "attribution_required": false,
+      "check_mode": "http_head_get",
+      "freshness_days": 180,
+      "use": "Station and landmark metadata"
+    },
+    {
+      "id": "public_timetable",
+      "name": "Public train timetable pages",
+      "url": "https://www.railyatri.in/trains/route-17415-haripriya-express",
+      "license": "reference_only",
+      "kind": "reference",
+      "redistributable": false,
+      "attribution_required": true,
+      "check_mode": "http_head_get",
+      "freshness_days": 30,
+      "use": "Indicative train timings and stop sequence; not copied verbatim"
+    },
+    {
+      "id": "curated_estimate",
+      "name": "Project curated estimate",
+      "url": null,
+      "license": "internal",
+      "kind": "estimate",
+      "redistributable": true,
+      "attribution_required": false,
+      "check_mode": "none",
+      "freshness_days": 0,
+      "use": "Bus, auto, cab, and walking estimates"
+    }
+  ]
+}

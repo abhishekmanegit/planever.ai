@@ -1,0 +1,18 @@
+Operating systems
+=================
+
+An operating system manages hardware resources and provides abstractions to programs. It schedules the CPU, allocates memory, organises files, and mediates access to devices. The kernel is the privileged core of the operating system. User programs run in unprivileged mode and request kernel services through system calls.
+
+A process is a running program with its own virtual address space, registers, and execution state. A thread is a unit of execution within a process. Threads in the same process share memory, which makes communication fast but requires synchronisation. A context switch saves the state of one process or thread and restores another.
+
+CPU scheduling decides which runnable task runs next. First-come first-served is simple but can cause long waiting times. Shortest-job-first minimises average waiting time when runtimes are known. Round-robin gives each task a time slice and provides fairness. Priority scheduling can starve low-priority tasks; aging gradually raises their priority.
+
+Virtual memory gives each process the illusion of a large, contiguous address space. Pages are mapped to physical frames through a page table. A page fault occurs when a referenced page is not in memory; the operating system loads it from disk. The translation lookaside buffer caches recent virtual-to-physical translations.
+
+Paging divides memory into fixed-size pages and frames. Segmentation divides memory into variable-size logical segments. Page replacement algorithms decide which page to evict when memory is full. Least recently used is a good approximation of future locality, but exact LRU is expensive; clock algorithms approximate it efficiently.
+
+A file system organises persistent data into files and directories. It tracks metadata such as permissions, size, and timestamps, and maps logical file offsets to disk blocks. Journaling file systems record intended changes before applying them, which speeds recovery after a crash.
+
+Concurrency introduces race conditions when multiple threads access shared data without synchronisation. A mutex provides mutual exclusion. A semaphore controls access to a limited number of resources. Monitors combine locks and condition variables. Deadlock requires four conditions: mutual exclusion, hold and wait, no preemption, and circular wait. Breaking any one condition prevents deadlock.
+
+Inter-process communication lets processes exchange data. Pipes provide a byte stream between related processes. Message queues send discrete messages. Shared memory is fast but requires synchronisation. Sockets support communication across machines and form the basis of networked applications.

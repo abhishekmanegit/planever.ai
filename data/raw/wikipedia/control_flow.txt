@@ -1,0 +1,258 @@
+In software, control flow (or flow of control) describes how execution progresses from one command to the next. In many contexts, such as machine code and an imperative programming language, control progresses sequentially (to the command located immediately after the currently executing command) except when a command transfers control to another point – in which case the command is classified as a control flow command. Depending on context, other terms are used instead of command. For example, in machine code, the typical term is instruction and in an imperative language, the typical term is statement.
+Although an imperative language encodes control flow explicitly, languages of other programming paradigms are less focused on control flow. A declarative language specifies desired results without prescribing an order of operations. A functional language uses both language constructs and functions to control flow even though they are usually not called control flow statements.
+For a central processing unit instruction set, a control flow instruction often alters the program counter and is either an unconditional branch (a.k.a. jump) or a conditional branch. An alternative approach is predication which conditionally enables instructions instead of branching.
+An asynchronous control flow transfer such as an interrupt or a signal alters the normal flow of control to a handler before returning control to where it was interrupted.
+One way to attack software is to redirect the flow of execution. A variety of control-flow integrity techniques, including stack canaries, buffer overflow protection, shadow stacks, and vtable pointer verification, are used to defend against these attacks.
+
+== Structure ==
+Control flow is closely related to code structure. Control flows along lines defined by structure and the execution rules of a language. This general concept of structure is not be confused with structured programming which limits structure to sequencing, selection and iteration based on block organization.
+
+=== Sequences ===
+Sequential execution is the most basic structure. Although not all code is sequential in nature, imperative code is.
+
+=== Labels ===
+A label identifies a position in source code. Some control flow statements reference a label so that control jumps to the labeled line. Other than marking a position, a label has no other effect.
+Some languages limit a label to a number which is sometimes called a line number, although that implies the inherent index of the line, not a label. None-the-less, such numeric labels are typically required to increment from top to bottom in a file even if not be sequential. For example, in BASIC:
+
+In many languages, a label is an alphanumeric identifier, usually appearing at the start of a line and immediately followed by a colon. For example, the following C code defines a label Success on line 3 which identifies a jump target point at the first statement that follows it (line 4).
+
+=== Blocks ===
+Most languages provide for organizing sequences of code as a block. When used with a control statement, the beginning of a block provides a jump target. For example, in the following C code (which uses curly braces to delimit a block), control jumps from line 1 to 4 if done is false.
+
+== Control ==
+Many control commands have been devised for programming languages. This section describes notable constructs; it is organized by functionality.
+
+=== Functions ===
+A function provides for control flow in that when called, execution jumps to the start of the function's code and when it completes, control returns the calling point. In the following C code, control jumps from line 6 to 2 in order to call function foo(). Then, after completing the function body (printing "Hi"), control returns to after the call, line 7.
+
+=== Branches ===
+A branch command moves the point of execution from the point in the code that contains the command to the point that the command specifies.
+
+==== Jump ====
+A jump command unconditionally branches control to another point in the code, and is the most basic form of controlling the flow of code.
+In a high-level language, this is often provided as a goto statement. Although the keyword may be upper or lower case or one or two words depending on the language, it is like: goto label. When control reaches a goto statement, control then jumps to the statement that follows the indicated label. The goto statement has been considered harmful by many computer scientists, including Dijkstra.
+
+==== Conditional branch ====
+A conditional statement jumps control based on the value of a Boolean expression. Common variations include:
+
+if-goto
+Jumps to a label based on a condition; a high-level programming statement that closely mimics a similar used machine code instruction
+if-then
+Rather than being restricted to a jump, a statement or block is executed if the expression is true. In a language that does not include the then keyword, this can be called an if statement.
+if-then-else
+Like if-then, but with a second action to be performed if the condition is false. In a language that does not include the then keyword, this can be called an if-else statement.
+Nested
+Conditional statements are often nested inside other conditional statements.
+Arithmetic if
+Early Fortran, had an arithmetic if (a.k.a. three-way if) that tests whether a numeric value is negative, zero, or positive. This statement was deemed obsolete in Fortran-90, and deleted as of Fortran 2018.
+Operator
+Some languages have an operator form, such as the ternary conditional operator.
+When and unless
+Perl supplements a C-style if with when and unless.
+Messages
+Smalltalk uses ifTrue and ifFalse messages to implement conditionals, rather than a language construct.
+The following Pascal code shows a simple if-then-else. The syntax is similar in Ada:
+
+In C:
+
+In bash:
+
+In Python:
+
+In Lisp:
+
+==== Multiway branch ====
+A multiway branch jumps control based on matching values. There is usually a provision for a default action if no match is found. A switch statement can allow compiler optimizations, such as lookup tables. In dynamic languages, the cases may not be limited to constant expressions, and might extend to pattern matching, as in the shell script example on the right, where the *) implements the default case as a glob matching any string. Case logic can also be implemented in functional form, as in SQL's decode statement.
+The following Pascal code shows a relatively simple switch statement. Pascal uses the case keyword instead of switch.
+
+In Ada:
+
+In C:
+
+In Bash:
+
+In Lisp:
+
+In Fortran:
+
+=== Loops ===
+
+In a loop, a sequence of statements—frequently called the loop body—gets re-executed (at least in part) after a conditional branch or jump to a previous step in the sequence.  The number of times a loop gets executed usually depends on runtime state, for example: the body is executed once for each item of a collection (definite iteration), until a condition is met (indefinite iteration).  Some loops, on the other hand, may repeat infinitely.  It is possible for a loop to be written as an infinite loop but for loop exit to be controlled by a test within the loop body that transfers control outside the loop.  Early exit from a loop may be supported via a break statement.
+A loop inside the loop body of another loop is called a nested loop.
+In a functional programming language, such as Haskell and Scheme, both recursive and iterative processes are expressed with tail recursive procedures instead of looping constructs that are syntactic.
+
+==== Numeric ====
+
+A relatively simple yet useful loop iterates over a range of numeric values. A simple form starts at an integer value, ends at a larger integer value and iterates for each integer value between. Often, the increment can be any integer value (even negative, to loop from a larger to a smaller value).
+Example in BASIC:
+
+Example in Pascal:
+
+Example in Fortran:
+
+In many programming languages, only integers can be used at all or reliably. As a floating-point number is represented imprecisely due to hardware constraints, the following loop might iterate 9 or 10 times, depending on various factors such as rounding error, hardware, compiler. Furthermore, if the increment of X occurs by repeated addition, accumulated rounding errors may mean that the value of X in each iteration can differ quite significantly from the commonly expected sequence of 0.1, 0.2, 0.3, ..., 1.0.
+
+for X := 0.1 step 0.1 to 1.0 do
+
+==== Condition-controlled ====
+
+Some loop constructs iterate until a condition is true. Some variations test the condition at the start of the loop; others test at the end. If the test is at the start, the body may be skipped completely. At the end, the body is always executed at least once.
+Example in Visual Basic:
+
+Example in Pascal:
+
+Example in C family of pre-test:
+
+Example in C family of post-test:
+
+Although using the for keyword, the three-part C-style loop is a condition-based construct, not a numeric-based one. The second part, the condition, is evaluated before each loop, so the loop is pre-test. The first part is a place to initialize state, and the third part is for incrementing for the next iteration, but both aspects can be performed elsewhere. The following C code implements the logic of a numeric loop that iterates for i from 0 to n-1.
+
+==== Enumeration ====
+
+Some loop constructs enumerate the items of a collection; iterating for each item.
+Example in Smalltalk:
+
+Example in Pascal:
+
+Example in Raku:
+
+Example in TCL:
+
+Example in PHP:
+
+Example in Java:
+
+Example in C#:
+
+Example in PowerShell where 'foreach' is an alias of 'ForEach-Object':
+
+Example in Fortran:
+
+Scala has for-expressions, which generalise collection-controlled loops, and also support other uses, such as asynchronous programming. Haskell has do-expressions and comprehensions, which together provide similar function to for-expressions in Scala.
+
+==== Infinite ====
+
+==== Loop-and-a-half problem ====
+Common loop structures sometimes result in duplicated code, either repeated statements or repeated conditions. This arises for various reasons and has various proposed solutions to eliminate or minimize code duplication. Other than the traditional unstructured solution of a goto statement, general structured solutions include having a conditional (if statement) inside the loop (possibly duplicating the condition but not the statements) or wrapping repeated logic in a function (so there is a duplicated function call, but the statements are not duplicated).
+A common case is where the start of the loop is always executed, but the end may be skipped on the last iteration. This was dubbed by Dijkstra a loop which is performed "n and a half times", and is now called the loop-and-a-half problem. Common cases include reading data in the first part, checking for end of data, and then processing the data in the second part; or processing, checking for end, and then preparing for the next iteration. In these cases, the first part of the loop is executed ⁠
+
+
+
+        n
+
+
+    {\displaystyle n}
+
+⁠ times, but the second part is only executed ⁠
+
+
+
+        n
+        −
+        1
+
+
+    {\displaystyle n-1}
+
+⁠ times.
+This problem has been recognized at least since 1967 by Knuth, with Wirth suggesting solving it via early loop exit. Since the 1990s this has been the most commonly taught solution, using a break statement, as in:
+
+loop
+    statements
+    if condition break
+    statements
+repeat
+
+A subtlety of this solution is that the condition is the opposite of a usual while condition: rewriting while condition ... repeat with an exit in the middle requires reversing the condition: loop ... if not condition exit ... repeat. The loop with test in the middle control structure explicitly supports the loop-an-a-half use case, without reversing the condition.
+
+==== Unstructured ====
+A loop construct provides for structured completion criteria that either results in another iteration or continuing execution after the loop statement. But, various unstructured control flow constructs are supported by many languages.
+
+Early next iteration
+Some languages provide a construct that jumps control to the beginning of the loop body for the next iteration; for example, continue (most common), skip, cycle (Fortran), or next (Perl and Ruby).
+Redo iteration
+Some languages, like Perl and Ruby, have a redo statement that jumps to the start of the body for the same iteration.
+Restart
+Ruby has a retry statement that restarts the entire loop from the first iteration.
+
+===== Early exit =====
+Early exit jumps control to after the loop body. For example, when searching a list, it can stop looping when the item is found. Some programming languages provide a statement such as break (most languages), Exit (Visual Basic), or last (Perl).
+In the following Ada code, the loop exits when X is 0.
+
+A more idiomatic style uses exit when:
+
+Python supports conditional execution of code depending on whether a loop was exited early (with a break statement) or not by using an else-clause with the loop. In the following Python code, the else clause is linked to the for statement, and not the inner if statement. Both Python's for and while loops support such an else clause, which is executed only if early exit of the loop has not occurred.
+
+====== Multi-level breaks ======
+Some languages support breaking out of nested loops; in theory circles, these are called multi-level breaks. One common use example is searching a multi-dimensional table. This can be done either via multilevel breaks (break out of
+
+
+
+        N
+
+
+    {\displaystyle N}
+
+ levels), as in bash and PHP, or via labeled breaks (break out and continue at given label), as in Ada, Go, Java, Rust and Perl. Alternatives to multilevel breaks include single breaks, together with a state variable which is tested to break out another level; exceptions, which are caught at the level being broken out to; placing the nested loops in a function and using return to effect termination of the entire nested loop; or using a label and a goto statement. Historically, neither C nor C++ provided multilevel break or named loops, forcing developers to instead use a goto to implement a labeled break. C29 adds labeled breaks/continues following the Java syntax, while it remains a proposal for C++29. Python does not have a multilevel break or continue – this was proposed in PEP 3136, and rejected on the basis that the added complexity was not worth the rare legitimate use.
+The notion of multi-level breaks is of some interest in theoretical computer science, because it gives rise to what is today called the Kosaraju hierarchy. In 1973 S. Rao Kosaraju refined the structured program theorem by proving that it is possible to avoid adding additional variables in structured programming, as long as arbitrary-depth, multi-level breaks from loops are allowed. Furthermore, Kosaraju proved that a strict hierarchy of programs exists: for every integer
+
+
+
+        n
+
+
+    {\displaystyle n}
+
+, there exists a program containing a multi-level break of depth
+
+
+
+        n
+
+
+    {\displaystyle n}
+
+ that cannot be rewritten as a program with multi-level breaks of depth less than n without introducing added variables.
+In his 2004 textbook, David Watt uses Tennent's notion of sequencer to explain the similarity between multi-level breaks and return statements. Watt notes that a class of sequencers known as escape sequencers, defined as "sequencer that terminates execution of a textually enclosing command or procedure", encompasses both breaks from loops (including multi-level breaks) and return statements. As commonly implemented, however, return sequencers may also carry a (return) value, whereas the break sequencer as implemented in contemporary languages usually cannot.
+
+===== Middle test =====
+The following structure was proposed by Dahl in 1972:
+
+   loop                           loop
+       xxx1                           read(char);
+   while test;                    while not atEndOfFile;
+       xxx2                           write(char);
+   repeat;                        repeat;
+
+The construction here can be thought of as a do loop with the while check in the middle, which allows clear loop-and-a-half logic. Further, by omitting individual components, this single construction can replace several constructions in most programming languages. If xxx1 is omitted, we get a loop with the test at the top (a traditional while loop). If xxx2 is omitted, we get a loop with the test at the bottom, equivalent to a do while loop in many languages. If while is omitted, we get an infinite loop. This construction also allows keeping the same polarity of the condition even when in the middle, unlike early exit, which requires reversing the polarity (adding a not), functioning as until instead of while.
+This structure is not widely supported, with most languages instead using if ... break for conditional early exit.
+This is supported by some languages, such as Forth, where the syntax is BEGIN ... WHILE ... REPEAT, and the shell script languages Bourne shell (sh) and bash, where the syntax is while ... do ... done or until ... do ... done, as:
+
+The shell syntax works because the while (or until) loop accepts a list of commands as a condition, formally:
+
+ while test-commands; do consequent-commands; done
+
+The value (exit status) of the list of test-commands is the value of the last command, and these can be separated by newlines, resulting in the idiomatic form above.
+Similar constructions are possible in C and C++ with the comma operator, and other languages with similar constructs, which allow shoehorning a list of statements into the while condition:
+
+While legal, this is marginal, and it is primarily used, if at all, only for short modify-then-test cases, as in:
+
+==== Loop variants and invariants ====
+Loop variants and loop invariants are used to express correctness of loops.
+In practical terms, a loop variant is an integer expression which has an initial non-negative value. The variant's value must decrease during each loop iteration but must never become negative during the correct execution of the loop. Loop variants are used to guarantee that loops will terminate.
+A loop invariant is an assertion which must be true before the first loop iteration and remain true after each iteration. This implies that when a loop terminates correctly, both the exit condition and the loop invariant are satisfied. Loop invariants are used to monitor specific properties of a loop during successive iterations.
+Some programming languages, such as Eiffel contain native support for loop variants and invariants. In other cases, support is an add-on, such as the Java Modeling Language's specification for loop statements in Java.
+
+==== Loop sublanguage ====
+Some Lisp dialects provide an extensive sublanguage for describing Loops. An early example can be found in Conversional Lisp of Interlisp. Common Lisp provides a Loop macro which implements such a sublanguage.
+
+==== Loop system cross-reference table ====
+
+a  while (true) does not count as an infinite loop for this purpose, because it is not a dedicated language structure.
+a b c d e f g h  C's for (init; test; increment) loop is a general loop construct, not specifically a counting one, although it is often used for that.
+a b c  Deep breaks may be accomplished in APL, C, C++ and C# through the use of labels and gotos.
+a  Iteration over objects was added in PHP 5.
+a b c d e f  A counting loop can be simulated by iterating over an incrementing list or generator, for instance, Python's range().
+a b c d e  Deep breaks may be accomplished through the use of exception handling.
+a  There is no special construct, since the while function can be used for this.
+a  There is no special construct, but users can define gen
