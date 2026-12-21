@@ -1,0 +1,23 @@
+{
+  "result": {
+    "type": "object",
+    "subtype": "error",
+    "className": "SyntaxError",
+    "description": "SyntaxError: Unexpected token '='",
+    "objectId": "-5951543449254609099.5.1"
+  },
+  "exceptionDetails": {
+    "exceptionId": 10,
+    "text": "Uncaught",
+    "lineNumber": 0,
+    "columnNumber": 128,
+    "scriptId": "2106",
+    "exception": {
+      "type": "object",
+      "subtype": "error",
+      "className": "SyntaxError",
+      "description": "SyntaxError: Unexpected token '='",
+      "objectId": "-5951543449254609099.5.2"
+    }
+  }
+}
