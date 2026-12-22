@@ -190,7 +190,7 @@ _SMALLTALK = (
             r"what\s+can\s+you\s+do|what\s+do\s+you\s+do|help|what\s+can\s+i\s+ask|"
             r"tell\s+me\s+about\s+yourself|introduce\s+yourself)"
         ),
-        "I'm AbhiAI, a small local assistant. I can explain concepts, help "
+        "I'm Planever.ai, a small local assistant. I can explain concepts, help "
         "with writing and study plans, write simple code, and search for "
         "current facts when search is enabled.",
     ),

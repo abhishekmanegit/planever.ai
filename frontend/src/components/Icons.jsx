@@ -268,3 +268,13 @@ export function ArrowsLeftRightIcon(props) {
     </StrokeIcon>
   );
 }
+
+export function HomeIcon(props) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M4 10.5 12 4l8 6.5" />
+      <path d="M6 9.5V20h12V9.5" />
+      <path d="M10 20v-5h4v5" />
+    </StrokeIcon>
+  );
+}

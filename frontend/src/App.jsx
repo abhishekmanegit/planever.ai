@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getHealth, sendChat } from "./api";
 import { copyText } from "./clipboard";
+import BrandMark from "./components/BrandMark";
+import HomePage from "./components/HomePage";
 import MarkdownMessage from "./components/MarkdownMessage";
 import TripPlanner from "./components/TripPlanner";
 import {
@@ -11,6 +13,7 @@ import {
   CloseIcon,
   CopyIcon,
   GhostIcon,
+  HomeIcon,
   MoonIcon,
   PencilIcon,
   PlusIcon,
@@ -140,6 +143,14 @@ function initialState() {
   return { chats, activeId };
 }
 
+function parseLocation() {
+  const hash = window.location.hash.replace(/^#\/?/, "").toLowerCase();
+  if (hash === "planner" || hash === "chat") {
+    return { screen: "workspace", view: hash };
+  }
+  return { screen: "home", view: null };
+}
+
 function serializeChat(chat) {
   return {
     ...chat,
@@ -181,6 +192,8 @@ function groupChats(chats) {
 export default function App() {
   const initial = useRef(null);
   if (!initial.current) initial.current = initialState();
+  const initialNav = useRef(null);
+  if (!initialNav.current) initialNav.current = parseLocation();
 
   const [chats, setChats] = useState(initial.current.chats);
   const [activeChatId, setActiveChatId] = useState(initial.current.activeId);
@@ -196,7 +209,8 @@ export default function App() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(
     () => safeGetItem(SIDEBAR_COLLAPSED_KEY) === "true",
   );
-  const [view, setView] = useState("planner");
+  const [screen, setScreen] = useState(initialNav.current.screen);
+  const [view, setView] = useState(initialNav.current.view || "planner");
   const [useSearch, setUseSearch] = useState(false);
   const [copiedId, setCopiedId] = useState(null);
   const [copyErrorId, setCopyErrorId] = useState(null);
@@ -209,6 +223,7 @@ export default function App() {
   const sidebarCloseRef = useRef(null);
   const sidebarRef = useRef(null);
   const requestRef = useRef(null);
+  const screenRef = useRef(initialNav.current.screen);
 
   const isGhost = activeChatId === GHOST_CHAT_ID;
   const activeChat = isGhost
@@ -226,6 +241,22 @@ export default function App() {
     );
     safeSetItem(THEME_KEY, theme);
   }, [theme]);
+
+  useEffect(() => {
+    function syncFromHash() {
+      const next = parseLocation();
+      if (next.screen !== screenRef.current) {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+      screenRef.current = next.screen;
+      setScreen(next.screen);
+      if (next.view) setView(next.view);
+      setSidebarOpen(false);
+    }
+
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, []);
 
   useEffect(() => {
     safeSetItem(SIDEBAR_COLLAPSED_KEY, String(sidebarCollapsed));
@@ -334,7 +365,7 @@ export default function App() {
     };
     area.addEventListener("scroll", onScroll, { passive: true });
     return () => area.removeEventListener("scroll", onScroll);
-  }, [view]);
+  }, [view, screen]);
 
   useEffect(() => {
     if (!shouldStickRef.current) return;
@@ -343,7 +374,7 @@ export default function App() {
       behavior: reduce ? "auto" : "smooth",
       block: "end",
     });
-  }, [messages.length, loadingChatId]);
+  }, [messages.length, loadingChatId, screen]);
 
   useEffect(() => {
     if (!copiedId) return undefined;
@@ -372,6 +403,13 @@ export default function App() {
 
   function isCompactLayout() {
     return window.matchMedia("(max-width: 900px)").matches;
+  }
+
+  function switchView(nextView) {
+    setView(nextView);
+    if (window.location.hash !== `#/${nextView}`) {
+      window.history.replaceState(null, "", `#/${nextView}`);
+    }
   }
 
   function openSidebar() {
@@ -595,6 +633,16 @@ export default function App() {
     setCopyNotice("Couldn't copy to clipboard.");
   }
 
+  if (screen === "home") {
+    return (
+      <HomePage
+        theme={theme}
+        health={health}
+        onToggleTheme={() => setTheme(theme === "dark" ? "light" : "dark")}
+      />
+    );
+  }
+
   return (
     <div className={`app-shell ${sidebarCollapsed ? "sidebar-collapsed" : ""}`}>
       <a className="skip-link" href="#main-content">
@@ -610,15 +658,20 @@ export default function App() {
         aria-label="Workspace navigation"
       >
         <div className="sidebar-header">
-          <div className="brand">
+          <a
+            className="brand brand-home"
+            href="#/"
+            aria-label="Planever.ai — back to homepage"
+            title="Back to homepage"
+          >
             <span className="brand-mark" aria-hidden="true">
-              A
+              <BrandMark />
             </span>
             <div className="brand-copy">
-              <strong>AbhiAI</strong>
+              <strong>Planever.ai</strong>
               <span className="brand-meta">Local AI workspace</span>
             </div>
-          </div>
+          </a>
           <button
             ref={sidebarCloseRef}
             type="button"
@@ -636,7 +689,7 @@ export default function App() {
             type="button"
             className={view === "planner" ? "active" : ""}
             aria-pressed={view === "planner"}
-            onClick={() => setView("planner")}
+            onClick={() => switchView("planner")}
           >
             Route Planner
           </button>
@@ -644,7 +697,7 @@ export default function App() {
             type="button"
             className={view === "chat" ? "active" : ""}
             aria-pressed={view === "chat"}
-            onClick={() => setView("chat")}
+            onClick={() => switchView("chat")}
           >
             Chat
           </button>
@@ -793,7 +846,7 @@ export default function App() {
                       : "Conversation"}
                 </span>
                 <h1>
-                  {view === "planner" ? "India Trip Planner" : activeChat?.title || "AbhiAI"}
+                  {view === "planner" ? "India Trip Planner" : activeChat?.title || "Planever.ai"}
                 </h1>
               </div>
               {view === "chat" && isGhost && <span className="ghost-pill">Temporary</span>}
@@ -808,6 +861,14 @@ export default function App() {
             </div>
           </div>
           <div className="topbar-actions">
+            <a
+              className="icon-button workspace-home-button"
+              href="#/"
+              aria-label="Back to homepage"
+              title="Back to homepage"
+            >
+              <HomeIcon />
+            </a>
             {view === "chat" && (
               <button
                 type="button"
@@ -998,7 +1059,7 @@ function TypingIndicator() {
   return (
     <article className="message assistant">
       <div className="message-body">
-        <div className="message-author">AbhiAI</div>
+        <div className="message-author">Planever.ai</div>
         <div className="typing-card" aria-hidden="true">
           <div className="typing">
             <span />
@@ -1022,7 +1083,7 @@ function Message({ message, theme, copied, copyFailed, onCopy, onFeedback }) {
   return (
     <article className={`message ${isUser ? "user" : "assistant"}`}>
       <div className="message-body">
-        {!isUser && <div className="message-author">AbhiAI</div>}
+        {!isUser && <div className="message-author">Planever.ai</div>}
         <div className="bubble">
           {isUser ? (
             <p>{message.content}</p>
