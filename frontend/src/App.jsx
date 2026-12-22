@@ -148,7 +148,10 @@ function parseLocation() {
   if (hash === "planner" || hash === "chat") {
     return { screen: "workspace", view: hash };
   }
-  return { screen: "home", view: null };
+  if (!hash) {
+    return { screen: "home", view: null };
+  }
+  return null;
 }
 
 function serializeChat(chat) {
@@ -193,7 +196,9 @@ export default function App() {
   const initial = useRef(null);
   if (!initial.current) initial.current = initialState();
   const initialNav = useRef(null);
-  if (!initialNav.current) initialNav.current = parseLocation();
+  if (!initialNav.current) {
+    initialNav.current = parseLocation() || { screen: "home", view: null };
+  }
 
   const [chats, setChats] = useState(initial.current.chats);
   const [activeChatId, setActiveChatId] = useState(initial.current.activeId);
@@ -245,6 +250,7 @@ export default function App() {
   useEffect(() => {
     function syncFromHash() {
       const next = parseLocation();
+      if (!next) return;
       if (next.screen !== screenRef.current) {
         window.scrollTo({ top: 0, behavior: "auto" });
       }
@@ -311,7 +317,7 @@ export default function App() {
     sync();
     media.addEventListener?.("change", sync);
     return () => media.removeEventListener?.("change", sync);
-  }, [sidebarOpen, sidebarCollapsed]);
+  }, [sidebarOpen, sidebarCollapsed, screen]);
 
   useEffect(() => {
     if (!sidebarOpen) return undefined;

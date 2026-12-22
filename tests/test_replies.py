@@ -50,6 +50,21 @@ def test_smalltalk_is_handled_without_model_generation() -> None:
     assert "doing well" in result["response"].lower()
 
 
+def test_identity_reply_uses_planever_brand() -> None:
+    assert "Planever.ai" in smalltalk_reply("who are you")
+    assert "AbhiAI" not in smalltalk_reply("what can you do")
+
+
+def test_identity_is_handled_without_model_generation() -> None:
+    service = make_service()
+
+    result = service.chat("what can you do?", session_id="identity-smalltalk")
+
+    assert result["intent"] == "chat"
+    assert result["tokens_generated"] == 0
+    assert "Planever.ai" in result["response"]
+
+
 def test_java_hello_world_snippet_is_deterministic() -> None:
     reply = code_reply("write a Java program to print hello world")
 

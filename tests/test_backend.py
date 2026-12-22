@@ -1,5 +1,6 @@
 import re
 
+import pytest
 from fastapi.testclient import TestClient
 
 from backend.app import create_app
@@ -86,11 +87,59 @@ def test_plan_trip_endpoint_requires_places_or_query() -> None:
     assert response.status_code == 400
 
 
+def test_plan_trip_rejects_invalid_filters() -> None:
+    with make_client() as client:
+        bad_preference = client.post(
+            "/plan_trip",
+            json={
+                "origin": "Hatkangale",
+                "destination": "Tirupati",
+                "preference": "scenic",
+            },
+        )
+        bad_profile = client.post(
+            "/plan_trip",
+            json={
+                "origin": "Hatkangale",
+                "destination": "Tirupati",
+                "traveler_profile": "astronaut",
+            },
+        )
+        bad_limit = client.post(
+            "/plan_trip",
+            json={"origin": "Hatkangale", "destination": "Tirupati", "limit": 7},
+        )
+    assert bad_preference.status_code == 422
+    assert bad_profile.status_code == 422
+    assert bad_limit.status_code == 422
+
+
+def test_plan_trip_rejects_unknown_and_same_places(monkeypatch) -> None:
+    monkeypatch.setattr(
+        "backend.trip_planner.search_global_places",
+        lambda value, limit=1: [],
+    )
+    with make_client() as client:
+        unknown = client.post(
+            "/plan_trip",
+            json={"origin": "Unknown Village", "destination": "Tirupati"},
+        )
+        same = client.post(
+            "/plan_trip", json={"origin": "Hatkangale", "destination": "htk"}
+        )
+    assert unknown.status_code == 400
+    assert "Could not understand origin" in unknown.json()["detail"]
+    assert same.status_code == 400
+    assert "different" in same.json()["detail"]
+
+
 def test_frontend_index_is_not_cached() -> None:
     with make_client() as client:
         response = client.get("/")
     assert response.status_code == 200
     assert "no-cache" in response.headers["cache-control"]
+    assert "Planever.ai" in response.text
+    assert '<div id="root"></div>' in response.text
 
 
 def test_hashed_assets_are_immutably_cached() -> None:
@@ -139,6 +188,44 @@ def test_chat_rejects_invalid_generation_parameters() -> None:
             json={"message": "hello", "max_new_tokens": 0, "top_p": 0.0},
         )
     assert response.status_code == 422
+
+
+def test_chat_rejects_oversized_message() -> None:
+    with make_client() as client:
+        response = client.post("/chat", json={"message": "a" * 4001})
+    assert response.status_code == 422
+
+
+def test_chat_value_error_returns_400() -> None:
+    class RejectingService(FakeService):
+        def chat(self, message, **kwargs):
+            raise ValueError("message rejected")
+
+    with TestClient(create_app(service=RejectingService())) as client:
+        response = client.post("/chat", json={"message": "hello"})
+    assert response.status_code == 400
+    assert response.json()["detail"] == "message rejected"
+
+
+def test_missing_model_service_returns_503(monkeypatch) -> None:
+    def fail():
+        raise RuntimeError("no checkpoint")
+
+    monkeypatch.setattr("backend.app.ModelService", fail)
+    with TestClient(create_app()) as client:
+        health = client.get("/health")
+        chat = client.post("/chat", json={"message": "hello"})
+    assert health.status_code == 503
+    assert health.json()["detail"] == "no checkpoint"
+    assert chat.status_code == 503
+
+
+def test_cors_allows_local_origins_and_blocks_others() -> None:
+    with make_client() as client:
+        allowed = client.get("/health", headers={"Origin": "http://localhost:5173"})
+        blocked = client.get("/health", headers={"Origin": "https://example.com"})
+    assert allowed.headers.get("access-control-allow-origin") == "http://localhost:5173"
+    assert "access-control-allow-origin" not in blocked.headers
 
 
 def test_chat_accepts_search_flag() -> None:
@@ -216,6 +303,48 @@ def test_route_feedback_rejects_unknown_selected_route(tmp_path, monkeypatch) ->
     assert response.status_code == 400
 
 
+def test_route_feedback_validates_payload() -> None:
+    with make_client() as client:
+        missing_route = client.post(
+            "/route_feedback",
+            json={"origin": "Hatkangale", "destination": "Tirupati"},
+        )
+        bad_rating = client.post(
+            "/route_feedback",
+            json={
+                "origin": "Hatkangale",
+                "destination": "Tirupati",
+                "selected_route_id": "route-1",
+                "rating": 6,
+            },
+        )
+        bad_outcome = client.post(
+            "/route_feedback",
+            json={
+                "origin": "Hatkangale",
+                "destination": "Tirupati",
+                "selected_route_id": "route-1",
+                "outcome": "lost",
+            },
+        )
+        missing_places = client.post(
+            "/route_feedback", json={"selected_route_id": "route-1"}
+        )
+    assert missing_route.status_code == 422
+    assert bad_rating.status_code == 422
+    assert bad_outcome.status_code == 422
+    assert missing_places.status_code == 400
+
+
+def test_route_feedback_stats_empty_store(tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv("ABHIAI_ROUTE_FEEDBACK", str(tmp_path / "routes.jsonl"))
+    with make_client() as client:
+        response = client.get("/route_feedback/stats")
+    assert response.status_code == 200
+    assert response.json()["total"] == 0
+    assert response.json()["byOutcome"] == {}
+
+
 def test_route_sources_status_endpoint(tmp_path, monkeypatch) -> None:
     monkeypatch.setenv("ABHIAI_ROUTE_SOURCES_STATUS", str(tmp_path / "status.json"))
     with make_client() as client:
@@ -267,6 +396,29 @@ def test_nearby_places_endpoint() -> None:
     assert places[0]["distanceKm"] <= places[1]["distanceKm"]
 
 
+@pytest.mark.parametrize(
+    "params",
+    [
+        {"lat": 91, "lon": 79.42},
+        {"lat": 13.63, "lon": -181},
+        {"lat": 13.63, "lon": 79.42, "limit": 6},
+        {"lat": 13.63},
+    ],
+)
+def test_nearby_places_validates_query(params) -> None:
+    with make_client() as client:
+        response = client.get("/nearby_places", params=params)
+    assert response.status_code == 422
+
+
+def test_place_suggestions_validates_limit_and_query_length() -> None:
+    with make_client() as client:
+        too_many = client.get("/place_suggestions", params={"limit": 11})
+        too_long = client.get("/place_suggestions", params={"q": "a" * 121})
+    assert too_many.status_code == 422
+    assert too_long.status_code == 422
+
+
 def test_geocode_suggestions_endpoint(monkeypatch) -> None:
     from backend import photon_geocoder
 
@@ -309,6 +461,37 @@ def test_geocode_suggestions_endpoint(monkeypatch) -> None:
     assert place["name"] == "Test Village"
     assert place["nearestPlace"] == "Tirupati"
     assert place["source"] == "OpenStreetMap"
+
+
+def test_geocode_suggestions_returns_empty_on_upstream_failure(monkeypatch) -> None:
+    from backend import photon_geocoder
+
+    def fail(*args, **kwargs):
+        raise photon_geocoder.httpx.ConnectError("offline")
+
+    photon_geocoder._fetch_features.cache_clear()
+    monkeypatch.setattr(photon_geocoder.httpx, "get", fail)
+    try:
+        with make_client() as client:
+            response = client.get("/geocode_suggestions", params={"q": "test village"})
+    finally:
+        photon_geocoder._fetch_features.cache_clear()
+    assert response.status_code == 200
+    assert response.json()["suggestions"] == []
+    assert "OpenStreetMap" in response.json()["attribution"]
+
+
+def test_geocode_suggestions_skips_query_shorter_than_two_characters(monkeypatch) -> None:
+    from backend import photon_geocoder
+
+    def fail(*args, **kwargs):
+        raise AssertionError("short geocode query hit the network")
+
+    monkeypatch.setattr(photon_geocoder.httpx, "get", fail)
+    with make_client() as client:
+        response = client.get("/geocode_suggestions", params={"q": "a"})
+    assert response.status_code == 200
+    assert response.json()["suggestions"] == []
 
 
 def test_plan_trip_endpoint_geocodes_unknown_smart_query_places(monkeypatch) -> None:
