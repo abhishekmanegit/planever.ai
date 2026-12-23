@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getHealth, sendChat } from "./api";
 import { copyText } from "./clipboard";
 import BrandMark from "./components/BrandMark";
 import HomePage from "./components/HomePage";
+import SplashScreen from "./components/SplashScreen";
 import MarkdownMessage from "./components/MarkdownMessage";
 import TripPlanner from "./components/TripPlanner";
 import {
@@ -205,6 +206,7 @@ export default function App() {
   const [ghostChat, setGhostChat] = useState(makeGhostChat);
   const [input, setInput] = useState("");
   const [loadingChatId, setLoadingChatId] = useState(null);
+  const [showSplash, setShowSplash] = useState(true);
   const [error, setError] = useState("");
   const [theme, setTheme] = useState(preferredTheme);
   const [storageWarning, setStorageWarning] = useState(false);
@@ -230,6 +232,7 @@ export default function App() {
   const requestRef = useRef(null);
   const screenRef = useRef(initialNav.current.screen);
 
+  const finishSplash = useCallback(() => setShowSplash(false), []);
   const isGhost = activeChatId === GHOST_CHAT_ID;
   const activeChat = isGhost
     ? ghostChat
@@ -641,16 +644,21 @@ export default function App() {
 
   if (screen === "home") {
     return (
-      <HomePage
-        theme={theme}
-        health={health}
-        onToggleTheme={() => setTheme(theme === "dark" ? "light" : "dark")}
-      />
+      <>
+        {showSplash && <SplashScreen onDone={finishSplash} />}
+        <HomePage
+          theme={theme}
+          health={health}
+          onToggleTheme={() => setTheme(theme === "dark" ? "light" : "dark")}
+        />
+      </>
     );
   }
 
   return (
-    <div className={`app-shell ${sidebarCollapsed ? "sidebar-collapsed" : ""}`}>
+    <>
+      {showSplash && <SplashScreen onDone={finishSplash} />}
+      <div className={`app-shell ${sidebarCollapsed ? "sidebar-collapsed" : ""}`}>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
@@ -1016,7 +1024,8 @@ export default function App() {
           </>
         )}
       </main>
-    </div>
+      </div>
+    </>
   );
 }
 

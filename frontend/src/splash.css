@@ -1,0 +1,163 @@
+.splash {
+  --splash-script: "Nirmala UI", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Bengali",
+    "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Malayalam",
+    "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Oriya", "Noto Nastaliq Urdu",
+    var(--font-display), sans-serif;
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: clamp(24px, 5vw, 48px);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(224, 180, 92, 0.1), transparent 42%),
+    #050406;
+  color: #fff6ec;
+  opacity: 1;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.splash.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash-stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding-block: 24px;
+  text-align: center;
+}
+
+.splash-greeting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.6vh, 16px);
+  max-width: 100%;
+  animation: splash-greeting 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.splash-word {
+  max-width: 100%;
+  font-family: var(--splash-script);
+  font-size: clamp(2.5rem, 11vw, 7.5rem);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: #fff6ec;
+  text-wrap: balance;
+}
+
+.splash-roman {
+  font-family: var(--font-sans);
+  font-size: clamp(0.86rem, 1.6vw, 1.02rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: #cdb8c4;
+}
+
+.splash-lang {
+  min-width: 48px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(224, 180, 92, 0.42);
+  font-family: var(--splash-script);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #e0b45c;
+}
+
+.splash-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-self: center;
+  gap: 14px;
+  width: min(100%, 280px);
+}
+
+.splash-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #efe2d8;
+}
+
+.splash-brand svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  color: #e0b45c;
+}
+
+.splash-track {
+  display: block;
+  width: 100%;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 246, 236, 0.14);
+}
+
+.splash-progress {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #b97a2e, #ffd79a);
+  animation: splash-progress var(--splash-total, 2880ms) linear forwards;
+}
+
+@keyframes splash-greeting {
+  0% {
+    opacity: 0;
+    transform: translateY(0.28em) scale(0.982);
+    filter: blur(8px);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+  84% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-0.2em) scale(0.992);
+    filter: blur(5px);
+  }
+}
+
+@keyframes splash-progress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash {
+    transition: opacity 180ms linear;
+  }
+
+  .splash-greeting {
+    animation: none;
+  }
+
+  .splash-progress {
+    width: 100%;
+    animation: none;
+  }
+}
